@@ -7,6 +7,32 @@ that runs remote commands only after a fresh FIDO2 approval: each command
 is signed by a hardware authenticator, verified on the target through
 OpenSSH `ForceCommand`, and run by a least-privilege broker.
 
+## Build
+
+```sh
+mise install        # ssg 0.0.77, pinned in mise.toml
+make build          # builds public/ and runs every check
+make serve          # builds, then serves public/ on http://127.0.0.1:8000
+```
+
+`make build` runs the colour-token contrast gate, `ssg build`, the
+post-build and pruning steps, `ssg audit` and the canonical URL checks.
+
+## Theme
+
+`_layouts/` is the `uon` theme from
+[ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+Change the theme there first, then run
+`make theme-sync THEME_DIR=<ssg-themes>/themes/uon` and bump `THEME_SHA`
+in `.github/workflows/quality-gate.yml`.
+
+## Deploy
+
+`public/` is served by Cloudflare Workers static assets (`wrangler.jsonc`):
+`uon-preview` on workers.dev from `feat/**` branches, and `uon` on
+`uon.me/*` from `main` once the `UON_APEX_CUTOVER` repository variable is
+`true`. See [docs/WEBSITE-RUNBOOK.md](docs/WEBSITE-RUNBOOK.md).
+
 ## License
 
 This website is dual-licensed under either of
