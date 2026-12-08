@@ -1,0 +1,2 @@
+[tools]
+"cargo:ssg" = "0.0.77"
