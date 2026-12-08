@@ -1,8 +1,7 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-License-Identifier: MIT -->
 <footer class="site-footer">
   <div class="container">
-    <p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. uon is licensed under the <a href="https://github.com/sebastienrousseau/uon/blob/main/LICENSE" rel="noopener noreferrer">GNU AGPLv3</a>.</p>
-    <p class="footer-credit">Built with the <a class="made-with-ssg" href="https://docs.static-site-generator.com/ssg/">Static Site Generator (ssg)</a>. <a href="/sitemap.xml">Sitemap</a></p>
+    <p>© {{copyright_years}} {{#if org_url}}<a href="{{org_url}}" rel="author">{{org_name}}</a>{{/if}}.{{#if licence_url}} {{licence_lead}} <a href="{{licence_url}}" rel="noopener noreferrer">{{licence_label}}</a>.{{/if}}</p>
+    <p class="footer-credit">{{foot_built}} <a class="made-with-ssg" href="https://docs.static-site-generator.com/ssg/">Static Site Generator (ssg)</a>. <a href="{{site_path}}sitemap.xml">{{label_sitemap}}</a></p>
   </div>
 </footer>

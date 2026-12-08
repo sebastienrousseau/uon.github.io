@@ -1,7 +1,11 @@
 <!DOCTYPE html>
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
-<!-- The uon.me shell: the bento layout and Cyber-Lime tokens of the original single page. -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Keyless theme shell: bento cards, pill buttons and one bright accent.
+     Every brand string (name, logo, links, product facts, copyright
+     holder) comes from the front matter of each page, so the layouts
+     carry no site of their own. README.md lists the keys.
+     `no-js` is removed by theme-init.js; until then the stylesheet hides
+     the controls that need JavaScript. -->
 <html lang="{{language}}" class="no-js">
   <head>
     <meta charset="utf-8" />
@@ -10,13 +14,13 @@
     <meta itemprop="dateModified" content="{{last_build_date}}" id="last-modified" />
     <title>{{title}}</title>
 
-    <!-- Same-origin scripts and styles, system fonts. Images come only
-         from cloudcdn.pro, the one host every image in the portfolio uses. -->
+    <!-- Same-origin scripts, styles and fonts. img_origin names the one
+         extra host images may come from; leave it empty and images are
+         same-origin only. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://cloudcdn.pro; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: {{img_origin}}; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'"
     />
-    <meta http-equiv="Permissions-Policy" content="accelerometer=(), autoplay=(self), camera=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
@@ -26,75 +30,81 @@
     {{!apple}}
     {{!microsoft}}
 
-    <meta property="og:image" content="https://cloudcdn.pro/uon/v1/logos/uon.png" />
-    <meta property="og:image:alt" content="uon logo: the rune mark" />
-    <meta name="twitter:image" content="https://cloudcdn.pro/uon/v1/logos/uon.png" />
+    <!-- banner is an absolute URL (Open Graph does not resolve relative
+         paths); banner_local a path on this site, joined to its URL. -->
+    {{#if banner}}<meta property="og:image" content="{{banner}}" />
+    <meta property="og:image:alt" content="{{banner_alt}}" />
+    <meta name="twitter:image" content="{{banner}}" />{{/if}}
+    {{#if banner_local}}<meta property="og:image" content="{{site_url}}{{banner_local}}" />
+    <meta property="og:image:alt" content="{{banner_alt}}" />
+    <meta name="twitter:image" content="{{site_url}}{{banner_local}}" />{{/if}}
     <meta name="accessibility" content="ARIA, fullKeyboardControl, noFlashingHazard" />
 
-    <link rel="alternate" href="{{url}}" hreflang="{{hreflang}}" />
-    <link rel="canonical" href="{{url}}" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/uon/v1/logos/uon.svg" sizes="any" />
-    <link rel="apple-touch-icon" href="https://cloudcdn.pro/uon/v1/logos/uon.png" />
+    <link rel="alternate" href="{{permalink}}" hreflang="{{hreflang}}" />
+    <link rel="canonical" href="{{permalink}}" />
+    <link rel="manifest" href="{{site_path}}manifest.json" />
+    {{#if logo}}<link rel="icon" type="{{logo_type}}" href="{{logo}}" sizes="any" />{{/if}}
+    {{#if touch_icon}}<link rel="apple-touch-icon" href="{{touch_icon}}" />{{/if}}
 
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d0d11" media="(prefers-color-scheme: dark)" />
 
+    <!-- Authored structured data: the site, its author, the product and
+         this page. Every value is front matter; see README.md. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://uon.me/#website",
-            "url": "https://uon.me/",
-            "name": "uon",
+            "@id": "{{site_url}}#website",
+            "url": "{{site_url}}",
+            "name": "{{name}}",
             "description": "{{description}}",
             "inLanguage": "{{language}}",
-            "publisher": { "@id": "https://uon.me/#author" }
+            "publisher": { "@id": "{{site_url}}#author" }
           },
           {
-            "@type": "Person",
-            "@id": "https://uon.me/#author",
-            "name": "Sebastien Rousseau",
-            "url": "https://sebastienrousseau.com/"
+            "@type": "{{org_type}}",
+            "@id": "{{site_url}}#author",
+            "name": "{{org_name}}",
+            "url": "{{org_url}}"
           },
           {
             "@type": "SoftwareApplication",
-            "@id": "https://uon.me/#uon",
-            "name": "uon",
-            "description": "A CLI for FIDO2-signed remote command execution: every command needs a fresh hardware approval, is verified on the target through OpenSSH ForceCommand and runs under a least-privilege broker.",
-            "applicationCategory": "SecurityApplication",
-            "operatingSystem": "macOS, Linux, WSL",
-            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
-            "codeRepository": "https://github.com/sebastienrousseau/uon",
-            "author": { "@id": "https://uon.me/#author" }
+            "@id": "{{site_url}}#product",
+            "name": "{{app_name}}",
+            "description": "{{app_description}}",
+            "applicationCategory": "{{app_category}}",
+            "operatingSystem": "{{app_os}}",
+            "license": "{{app_license}}",
+            "codeRepository": "{{repo_url}}",
+            "author": { "@id": "{{site_url}}#author" }
           },
           {
             "@type": "WebPage",
-            "@id": "{{url}}#webpage",
-            "url": "{{url}}",
+            "@id": "{{permalink}}#webpage",
+            "url": "{{permalink}}",
             "name": "{{title}}",
             "description": "{{description}}",
             "inLanguage": "{{language}}",
-            "isPartOf": { "@id": "https://uon.me/#website" },
+            "isPartOf": { "@id": "{{site_url}}#website" },
             "datePublished": "{{date}}"
           }
         ]
       }
     </script>
 
-    <!-- The stylesheet and scripts live in _layouts/, so ssg
-         fingerprints them and adds integrity hashes. -->
+    <!-- The stylesheet and scripts live in _layouts/, so ssg fingerprints
+         them and adds integrity hashes. No apostrophes in head comments:
+         the ssg quality gate reads one as an opening quote. -->
     <link rel="stylesheet" href="{{site_path}}styles.css" />
     <script src="{{site_path}}theme-init.js"></script>
-    {{#block "head"}}{{/block}}
   </head>
 
   <body>
-    <div class="ambient-glow" aria-hidden="true"></div>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{{label_skip}}</a>
 
     {{> header}}
 
@@ -105,6 +115,5 @@
     {{> footer}}
 
     <script src="{{site_path}}main.js" defer></script>
-    {{#block "scripts"}}{{/block}}
   </body>
 </html>

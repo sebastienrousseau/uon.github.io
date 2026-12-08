@@ -7,7 +7,7 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- The uon.me site, built with ssg 0.0.77 on the uon theme: the original
+- The uon.me site, built with ssg 0.0.77 on the Keyless theme: the original
   single page (hero, feature cards, deep dives, FAQ, download) and a 404
   page served with a 404 status, at the same URL as before.
 - Hosting on Cloudflare Workers static assets: `uon-preview` on
@@ -33,6 +33,19 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - "Get started" links to the setup guide. Before, it tried to load a
   WebAssembly terminal that the site never published, and showed "Boot
   Failed".
+- The layouts are the anonymous Keyless theme, which passes every
+  ssg-themes gallery gate: the brand, links and home-page copy moved
+  into front matter; the colour tokens use the gallery vocabulary at
+  WCAG AAA, with a Display P3 accent; the mode control has three states
+  (System, Light, Dark) and names its state; the top bar is opaque and
+  the background glow is gone, so every text run has one flat ground;
+  standalone links are 44px targets; the buttons and cards reflow at
+  320 px; and the CSP drops `'unsafe-inline'`.
+
+### Fixed
+
+- `post-build.py` can run twice on the same output: `dateModified` is
+  added once, and the root `404.html` stays out of the sitemap.
 
 ## [0.0.1]
 

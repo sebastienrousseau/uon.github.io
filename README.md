@@ -20,11 +20,13 @@ post-build and pruning steps, `ssg audit` and the canonical URL checks.
 
 ## Theme
 
-`_layouts/` is the `uon` theme from
+`_layouts/` is the anonymous Keyless theme (`themes/keyless`) from
 [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
-Change the theme there first, then run
-`make theme-sync THEME_DIR=<ssg-themes>/themes/uon` and bump `THEME_SHA`
-in `.github/workflows/quality-gate.yml`.
+The layouts print no brand: the site name, logo, links, copy and
+copyright holder are front matter in `_posts/`, the same brand keys on
+every page. Change the theme there first, then run
+`make theme-sync THEME_DIR=<ssg-themes>/themes/keyless` and bump
+`THEME_SHA` in `.github/workflows/quality-gate.yml`.
 
 ## Deploy
 

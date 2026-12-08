@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Check every uon colour-token pair against its WCAG floor.
+"""Check every colour-token pair against its WCAG floor.
 
 Reads the three token blocks in ``_layouts/styles.css`` (light, the
 ``prefers-color-scheme: dark`` block and the ``[data-theme="dark"]``
 toggle) and checks each declared pairing in both schemes:
 
   text     7:1  WCAG 1.4.6 Contrast (Enhanced), AAA
-  non-text 3:1  WCAG 1.4.11 Non-text Contrast (the focus ring)
+  non-text 3:1  WCAG 1.4.11 Non-text Contrast (focus ring, control borders)
 
 It also fails when the two dark blocks disagree: they are hand-kept
 copies, and a drift would make dark mode depend on how it was chosen.
@@ -27,17 +27,22 @@ CSS = Path(__file__).resolve().parent.parent / "_layouts" / "styles.css"
 TEXT_PAIRS = (
     ("--ink", "--bg"),
     ("--ink", "--surface"),
+    ("--ink-soft", "--bg"),
+    ("--ink-soft", "--surface"),
     ("--ink-muted", "--bg"),
     ("--ink-muted", "--surface"),
-    ("--brand", "--bg"),
-    ("--brand", "--surface"),
-    ("--brand", "--tag-bg"),
-    ("--on-brand", "--brand"),
+    ("--accent", "--bg"),
+    ("--accent", "--surface"),
+    ("--accent-hover", "--bg"),
+    ("--accent-hover", "--surface"),
+    ("--accent-ink", "--accent"),
+    ("--on-accent-soft", "--accent-soft"),
 )
 NON_TEXT_PAIRS = (
-    ("--brand", "--bg"),
-    ("--brand", "--surface"),
-    ("--ink-muted", "--bg"),
+    ("--focus", "--bg"),
+    ("--focus", "--surface"),
+    ("--line", "--bg"),
+    ("--line", "--surface"),
 )
 HEX = re.compile(r"^#([0-9a-fA-F]{6})$")
 DECL = re.compile(r"(--[a-z0-9-]+)\s*:\s*([^;]+);")
