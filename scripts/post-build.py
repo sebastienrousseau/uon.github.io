@@ -88,8 +88,9 @@ def fix_page(page: Path) -> str | None:
         )
     # dateModified: the last commit to the page's source, next to the
     # datePublished the layout prints, so freshness is machine-readable.
+    # Skipped when present, so a second run leaves the page unchanged.
     text = re.sub(
-        r'("datePublished": "[^"]*")',
+        r'("datePublished": "[^"]*")(?!,\s*"dateModified")',
         rf'\1,\n            "dateModified": "{source_date(page)}"',
         text,
         count=1,
@@ -161,7 +162,7 @@ def write_sitemap(date: str) -> list[tuple[str, str]]:
     entries = []
     for page in sorted(OUT.rglob("*.html")):
         url = fix_page(page)
-        top = page.relative_to(OUT).parts[0]
+        top = Path(page.relative_to(OUT).parts[0]).stem  # 404/ or 404.html
         if url and top not in SKIP_IN_SITEMAP:
             entries.append((url, title_of(page)))
     urls = "".join(
