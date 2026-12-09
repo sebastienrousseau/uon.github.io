@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Site configuration for uon.me, built with `make build`.
+# The paths are relative to the repository root.
+
+site_name = "uon"
+site_title = "uon | Passwordless FIDO2 Terminal & Zero-Trust SSH"
+site_description = "uon runs a remote command only after a fresh FIDO2 approval: signed by your hardware key, verified on the target over SSH, run by a least-privilege broker."
+base_url = "https://uon.me"
+language = "en-GB"
+
+content_dir = "_posts"
+template_dir = "_layouts"
+output_dir = "public"
+
+# Agentic discovery: /agents.txt only. uon.me has no API, so the
+# ai-plugin.json and mcp.json manifests, which would point at endpoints
+# that do not exist, are off.
+[agents]
+agents_txt = true
+ai_plugin = false
+
+[agents.mcp]
+enabled = false
+
+[edge_headers]
+targets = ["netlify", "cloudflare"]

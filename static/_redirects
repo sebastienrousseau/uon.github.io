@@ -1,0 +1,3 @@
+# Old uon.me URLs. The GitHub Pages build published the favicon at
+# /favicon.png; images now come only from cloudcdn.pro.
+/favicon.png https://cloudcdn.pro/uon/v1/logos/uon.png 301
