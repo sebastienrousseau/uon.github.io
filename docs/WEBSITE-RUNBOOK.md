@@ -16,6 +16,9 @@ site; it served no API documentation, so nothing moves to docs.uon.me.
 
 ## 1. Hosting and deploy
 
+- [x] Workers named by product and type
+  (2026-12-29: `uon` is now `uon-site` and `uon-preview` is now
+  `uon-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route uon.me/*
   (2026-12-08: `wrangler.jsonc`, `uon-preview` with workers_dev,
   `env.production` `uon` with route `uon.me/*`, zone `uon.me`.)

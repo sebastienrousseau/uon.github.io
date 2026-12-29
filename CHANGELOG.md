@@ -3,6 +3,14 @@
 All notable changes to uon.me are documented here. The format is based
 on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- The Cloudflare Workers say what they are: `uon` is now `uon-site` and
+  `uon-preview` is now `uon-site-preview`. The route and the site are
+  unchanged.
+
 ## [0.0.2]
 
 ### Added
