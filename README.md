@@ -31,7 +31,7 @@ every page. Change the theme there first, then run
 ## Deploy
 
 `public/` is served by Cloudflare Workers static assets (`wrangler.jsonc`):
-`uon-preview` on workers.dev from `feat/**` branches, and `uon` on
+`uon-site-preview` on workers.dev from `feat/**` branches, and `uon-site` on
 `uon.me/*` from `main` once the `UON_APEX_CUTOVER` repository variable is
 `true`. See [docs/WEBSITE-RUNBOOK.md](docs/WEBSITE-RUNBOOK.md).
 
